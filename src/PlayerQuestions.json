@@ -1,0 +1,169 @@
+{
+  "questions": [
+    {
+      "question": "Who painted the Mona Lisa?",
+      "options": [
+        "Leonardo da Vinci",
+        "Pablo Picasso",
+        "Michelangelo",
+        "Claude Monet"
+      ],
+      "correct_index": 0,
+      "fact": "Leonardo da Vinci painted the Mona Lisa between 1503 and 1506. It is one of the most famous portraits in history and is displayed in the Louvre Museum in Paris."
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": ["Earth", "Venus", "Mars", "Jupiter"],
+      "correct_index": 2,
+      "fact": "Mars is called the Red Planet because of its reddish appearance caused by iron oxide (rust) on its surface."
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+      "correct_index": 2,
+      "fact": "Canberra was chosen as Australia’s capital in 1908 as a compromise between rivals Sydney and Melbourne."
+    },
+    {
+      "question": "Who discovered penicillin?",
+      "options": [
+        "Alexander Fleming",
+        "Marie Curie",
+        "Louis Pasteur",
+        "Isaac Newton"
+      ],
+      "correct_index": 0,
+      "fact": "Alexander Fleming discovered penicillin in 1928 when he noticed that a mold killed bacteria in his Petri dishes."
+    },
+    {
+      "question": "In what year did the Titanic sink?",
+      "options": ["1910", "1912", "1914", "1920"],
+      "correct_index": 1,
+      "fact": "The RMS Titanic sank on April 15, 1912, after hitting an iceberg during its maiden voyage from Southampton to New York City."
+    },
+    {
+      "question": "Who holds the record for the most goals in World Cup history?",
+      "options": [
+        "Pelé",
+        "Lionel Messi",
+        "Miroslav Klose",
+        "Cristiano Ronaldo"
+      ],
+      "correct_index": 2,
+      "fact": "German striker Miroslav Klose scored 16 goals across four World Cups, surpassing Ronaldo Nazário’s record."
+    },
+    {
+      "question": "What is the largest mammal in the world?",
+      "options": ["Elephant", "Blue Whale", "Giraffe", "Killer Whale"],
+      "correct_index": 1,
+      "fact": "The blue whale can reach lengths of up to 100 feet and weigh as much as 200 tons—making it the largest known animal to have ever existed."
+    },
+    {
+      "question": "Which element has the chemical symbol 'O'?",
+      "options": ["Osmium", "Oxygen", "Oganesson", "Oxide"],
+      "correct_index": 1,
+      "fact": "Oxygen makes up about 21% of the Earth's atmosphere and is essential for respiration in most life forms."
+    },
+    {
+      "question": "What year did World War II end?",
+      "options": ["1942", "1945", "1947", "1950"],
+      "correct_index": 1,
+      "fact": "World War II ended in 1945 after Germany surrendered in May and Japan surrendered in August following the atomic bombings."
+    },
+    {
+      "question": "Who wrote the play 'Romeo and Juliet'?",
+      "options": [
+        "Charles Dickens",
+        "Jane Austen",
+        "William Shakespeare",
+        "George Orwell"
+      ],
+      "correct_index": 2,
+      "fact": "William Shakespeare wrote 'Romeo and Juliet' in the late 16th century, one of the most performed plays in history."
+    },
+    {
+      "question": "What is the smallest country in the world?",
+      "options": ["Monaco", "Vatican City", "San Marino", "Liechtenstein"],
+      "correct_index": 1,
+      "fact": "Vatican City covers just 0.2 square miles and is the spiritual and administrative center of the Roman Catholic Church."
+    },
+    {
+      "question": "Which gas do plants absorb from the atmosphere?",
+      "options": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+      "correct_index": 2,
+      "fact": "Plants absorb carbon dioxide during photosynthesis to produce glucose and release oxygen as a byproduct."
+    },
+    {
+      "question": "Who was the first person to walk on the moon?",
+      "options": [
+        "Buzz Aldrin",
+        "Yuri Gagarin",
+        "Neil Armstrong",
+        "John Glenn"
+      ],
+      "correct_index": 2,
+      "fact": "Neil Armstrong became the first human to walk on the moon on July 20, 1969, during NASA’s Apollo 11 mission."
+    },
+    {
+      "question": "Which continent is the Sahara Desert located on?",
+      "options": ["Asia", "Australia", "Africa", "South America"],
+      "correct_index": 2,
+      "fact": "The Sahara Desert spans over 9 million square kilometers across North Africa, making it the largest hot desert in the world."
+    },
+    {
+      "question": "What is the longest river in the world?",
+      "options": [
+        "Amazon River",
+        "Nile River",
+        "Yangtze River",
+        "Mississippi River"
+      ],
+      "correct_index": 1,
+      "fact": "The Nile River stretches approximately 6,650 kilometers and flows through 11 African countries, including Egypt and Sudan."
+    },
+    {
+      "question": "In computing, what does 'HTTP' stand for?",
+      "options": [
+        "HyperText Transfer Protocol",
+        "HighTech Transfer Program",
+        "Hyperlink Text Processing",
+        "Host Transfer Protocol"
+      ],
+      "correct_index": 0,
+      "fact": "HTTP is the foundation of data communication on the web, enabling browsers and servers to exchange information."
+    },
+    {
+      "question": "What is the hardest natural substance on Earth?",
+      "options": ["Gold", "Iron", "Diamond", "Quartz"],
+      "correct_index": 2,
+      "fact": "Diamond’s hardness comes from its carbon atoms being tightly bonded in a crystal lattice structure."
+    },
+    {
+      "question": "Who was known as the 'King of Pop'?",
+      "options": [
+        "Elvis Presley",
+        "Prince",
+        "Michael Jackson",
+        "Freddie Mercury"
+      ],
+      "correct_index": 2,
+      "fact": "Michael Jackson earned the title 'King of Pop' for his global influence on music, dance, and fashion throughout the 1980s and 1990s."
+    },
+    {
+      "question": "Which ocean is the largest on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "Pacific Ocean"
+      ],
+      "correct_index": 3,
+      "fact": "The Pacific Ocean covers about 63 million square miles—nearly a third of the Earth’s surface."
+    },
+    {
+      "question": "What language has the most native speakers worldwide?",
+      "options": ["English", "Mandarin Chinese", "Spanish", "Hindi"],
+      "correct_index": 1,
+      "fact": "Mandarin Chinese has over 900 million native speakers, making it the most spoken language in the world."
+    }
+  ]
+}
