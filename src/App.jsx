@@ -1,172 +1,120 @@
-// ...existing code...
-import { useState, useEffect } from "react";
-import "./App.css";
+import React, { useState, useEffect } from "react";
 
-function App() {
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [playerScores, setPlayerScores] = useState(0); // tracks players scores
-  const [currentQuestion, setCurrentQuestion] = useState(null); // current question index
-  const [selectedAnswer, setSelectedAnswer] = useState(null); // user's selected answer
-  const [playedQuestions, setPlayedQuestions] = useState(0); // questions played in current session
-  const [previousQuestions, setPreviousQuestions] = useState([]); // history of asked questions
-  const [showResult, setShowResult] = useState(false); // whether to show result after answering
-  const [questionsData, setQuestions] = useState(null);
+const App = () => {
+  const [questions, setQuestions] = useState([]);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [showFact, setShowFact] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [currentScore, setCurrentScore] = useState(0);
 
   useEffect(() => {
-    // reset selection when question changes
-    setSelectedAnswer(null);
-    setShowResult(false);
-  }, [currentQuestionIndex]);
-
-  useEffect(() => {
-    let mounted = true;
-
-    async function loadQuestions() {
+    const fetchQuestions = async () => {
       try {
-        const res = await fetch("/PlayerQuestions.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (mounted) {
-          setQuestions(json.questions || []);
-        }
-      } catch (err) {
-        if (mounted) setError(err.message);
+        const response = await fetch("/PlayerQuestions.json");
+        const data = await response.json();
+        setQuestions(data.questions);
+      } catch (error) {
+        console.error("Failed to load quiz data:", error);
       } finally {
-        if (mounted) setLoading(false);
+        setLoading(false);
       }
-    }
-
-    loadQuestions();
-    return () => {
-      mounted = false;
     };
+
+    fetchQuestions();
   }, []);
 
-  function fxnrandomQuestionIndex(excludeIndex = -1) {
-    let idx = Math.floor(Math.random() * questionsData.length);
-    // avoid returning same index if possible
-    if (idx === excludeIndex) {
-      idx = (idx + 1) % questionsData.length;
-    }
-    setCurrentQuestionIndex(idx);
-    setPlayedQuestions((prev) => prev + 1);
-    setPreviousQuestions((prev) => [...prev, idx]);
-  }
+  if (loading)
+    return <p style={{ textAlign: "center" }}>Loading questions...</p>;
+  if (questions.length === 0)
+    return <p style={{ textAlign: "center" }}>No questions found.</p>;
 
-  function handleAnswerClick(index) {
-    setSelectedAnswer(index);
-    setShowResult(true);
-    // update score if correct
-    if (index === questionsData[currentQuestionIndex].correct_index) {
-      setPlayerScores((prev) => prev + 1);
-    }
-    setPreviousQuestions((prev) => [...prev, currentQuestionIndex]);
-  }
+  const question = questions[currentQuestion];
 
-  if (loading) return <div>Loading questions…</div>;
-  if (error) return <div>Error loading questions: {error}</div>;
-  if (!questionsData || questionsData.length === 0)
-    return <div>No questions found</div>;
+  const handleOptionClick = (index) => {
+    setSelectedOption(index);
+    setShowFact(true);
+    if (index === question.correct_index) {
+      setCurrentScore(currentScore + 1);
+    }
+  };
+
+  const handleNext = () => {
+    setShowFact(false);
+    setSelectedOption(null);
+    if (currentQuestion < 8) {
+      setCurrentQuestion(currentQuestion + 1);
+    } else {
+      alert("🎉 You’ve completed the quiz!");
+      setCurrentQuestion(0);
+      setCurrentScore(0);
+    }
+  };
 
   return (
-    <div className="quiz-root">
-      <header className="quiz-header">
-        <h1 className="quiz-title">Quiz Title</h1>
+    <div
+      style={{
+        maxWidth: 500,
+        margin: "auto",
+        textAlign: "center",
+        padding: 20,
+      }}
+    >
+      <h3>Current Score {currentScore}</h3>
+      <h2>Question {currentQuestion + 1}</h2>
+      <p style={{ fontSize: "1.2rem" }}>{question.question}</p>
 
-        <div className="quiz-meta">
-          <div className="score" aria-label="current score">
-            Score: <span data-placeholder="score">—</span>
-          </div>
-
-          <div className="progress" aria-label="question progress">
-            Question <span data-placeholder="current-index">—</span> of
-            {currentQuestionIndex + 1}
-            <span data-placeholder="total">—</span>
-          </div>
-        </div>
-      </header>
-
-      <main className="quiz-main">
-        <section className="question-card" aria-live="polite">
-          <div className="question-header">
-            <span className="question-label">Q:</span>
-            <h2 className="question-text">
-              {questionsData && questionsData[currentQuestionIndex].question}
-            </h2>
-          </div>
-
-          <ul
-            className="answers-list"
-            role="list"
-            style={{ listStyle: "none", padding: 0 }}
-          >
-            {questionsData &&
-              questionsData[currentQuestionIndex].options.map(
-                (option, index) => (
-                  <li key={index} className="answer-item">
-                    <button
-                      type="button"
-                      className="answer-btn"
-                      aria-pressed={selectedAnswer === index}
-                      onClick={() => handleAnswerClick(index)}
-                    >
-                      {option}
-                    </button>
-                  </li>
-                )
-              )}
-          </ul>
-
-          <div className="result-area" aria-live="polite">
-            {/* placeholder for "Correct" / "Wrong" message */}
-            <span data-placeholder="result">[Result message]</span>
-          </div>
-        </section>
-
-        <nav
-          className="quiz-controls"
-          aria-label="quiz controls"
-          style={{ marginTop: 16, display: "flex", gap: 8 }}
-        >
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {question.options.map((option, index) => (
           <button
-            type="button"
-            className="prev-btn"
-            onClick={() => {
-              setCurrentQuestion(
-                (currentQuestion) => previousQuestions.length - 1
-              );
+            key={index}
+            onClick={() => handleOptionClick(index)}
+            disabled={showFact}
+            style={{
+              padding: "10px 15px",
+              borderRadius: "8px",
+              cursor: "pointer",
+              backgroundColor:
+                showFact && index === question.correct_index
+                  ? "#4caf50"
+                  : showFact && index === selectedOption
+                  ? "#f44336"
+                  : "#e0e0e0",
+              color: showFact ? "white" : "black",
+              border: "none",
             }}
           >
-            Previous
+            {option}
           </button>
+        ))}
+      </div>
 
-          <button type="button" className="reset-btn">
-            Reset Answer
-          </button>
-
+      {showFact && (
+        <div style={{ marginTop: 20 }}>
+          {selectedOption === question.correct_index ? (
+            <h4 style={{ color: "#4caf50" }}>✅ Correct!</h4>
+          ) : (
+            <h4 style={{ color: "#f44336" }}>❌ Incorrect!</h4>
+          )}
+          <p>{question.fact}</p>
           <button
-            type="button"
-            className="next-btn"
-            onClick={() => {
-              fxnrandomQuestionIndex(currentQuestionIndex);
+            onClick={handleNext}
+            style={{
+              marginTop: 15,
+              backgroundColor: "#2196f3",
+              color: "white",
+              padding: "8px 15px",
+              borderRadius: "8px",
+              border: "none",
+              cursor: "pointer",
             }}
           >
             Next Question
           </button>
-        </nav>
-      </main>
-
-      <footer className="quiz-footer" style={{ marginTop: 20 }}>
-        <small className="session-info">
-          You can play up to <span data-placeholder="max-play">—</span>
-          {5}
-          questions per session
-        </small>
-      </footer>
+        </div>
+      )}
     </div>
   );
-}
-// ...existing code...
+};
+
 export default App;
